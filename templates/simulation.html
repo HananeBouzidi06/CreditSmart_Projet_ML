@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}{% set c=r.choices %}{% macro sel(n,l) %}<label>{{ l }}<select name="{{ n }}">{% for v in c[n] %}<option {{ 'selected' if v==r.defaults[n] }}>{{ v }}</option>{% endfor %}</select></label>{% endmacro %}
+<h1>Simulation du risque</h1><p class="sub">Saisissez un profil pour obtenir le risque de défaut et le montant estimé.</p>
+<div class="note">Ces résultats sont des <b>estimations pédagogiques</b> issues d'un petit échantillon, pas des décisions bancaires réelles.</div>
+<div class="card"><form id="simform"><label>Âge<input name="age" type="number" min="18" max="70" value="40" required></label>{{ sel('genre','Genre') }}{{ sel('ville','Ville') }}{{ sel('situation_familiale','Situation familiale') }}{{ sel('niveau_education','Niveau d\'éducation') }}{{ sel('secteur_activite','Secteur d\'activité') }}
+<label>Ancienneté (ans)<input name="anciennete_emploi_ans" type="number" min="0" value="8" required></label><label>Revenu mensuel (MAD)<input name="revenu_mensuel_mad" type="number" min="0" value="9000" required></label>
+<label>Personnes à charge<input name="nb_dependants" type="number" min="0" value="2" required></label>{{ sel('historique_credit','Historique de crédit') }}<label>Crédits précédents<input name="nb_credits_precedents" type="number" min="0" value="3" required></label>
+<label>Ratio d'endettement (0-1)<input name="ratio_endettement" type="number" step="0.01" min="0" max="1" value="0.40" required></label><label>Durée (mois)<input name="duree_credit_mois" type="number" min="6" value="60" required></label><button class="btn">Analyser le profil</button></form>
+<div id="out" class="res"></div></div>{% endblock %}

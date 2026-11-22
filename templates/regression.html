@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}{% set g=r.reg %}<h1>Régression</h1><p class="sub">Linear Regression : estimer le montant de crédit.</p>
+<div class="grid">{% for l,v in [('MAE',g.mae|round(0)|int),('MSE',(g.mse/1e6)|round(1)~' M'),('RMSE',g.rmse|round(0)|int),('R² test',g.r2|round(3))] %}<div class="card kpi"><div><b>{{ v }}</b><small>{{ l }}</small></div></div>{% endfor %}</div>
+<div class="note">R² train = {{ g.r2_train|round(3) }} · R² validation croisée (5 folds, sur le train) = {{ g.cv_mean|round(3) }} ± {{ g.cv_std|round(3) }}. Les scores varient beaucoup selon les folds : le modèle est sensible à l'échantillon.</div>
+<div class="grid g2"><div class="card"><h2>Montants réels vs prédits (test)</h2><div class="chart"><canvas id="c_pred"></canvas></div></div>
+<div class="card"><h2>R² par fold</h2><div class="chart"><canvas id="c_cv"></canvas></div></div></div>
+<div class="card"><h2>Estimer un montant</h2><form id="regform"><label>Âge<input name="age" type="number" value="40"></label><label>Revenu mensuel (MAD)<input name="revenu_mensuel_mad" type="number" value="9000"></label>
+<label>Ratio d'endettement (0-1)<input name="ratio_endettement" type="number" step="0.01" value="0.40"></label><label>Durée (mois)<input name="duree_credit_mois" type="number" value="60"></label>
+<label>Secteur<select name="secteur_activite">{% for v in r.choices.secteur_activite %}<option>{{ v }}</option>{% endfor %}</select></label>
+<label>Historique<select name="historique_credit">{% for v in r.choices.historique_credit %}<option>{{ v }}</option>{% endfor %}</select></label><button class="btn">Estimer</button></form>
+<div id="out" class="res"></div><p class="hint">Les autres champs prennent la médiane/le mode du jeu d'entraînement. Estimation pédagogique, pas une décision bancaire.</p></div>{% endblock %}

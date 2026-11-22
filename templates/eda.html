@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}{% set e=r.eda %}<h1>Exploration des données</h1><p class="sub">Aperçu de l'échantillon de {{ r.kpi.sample }} demandes (doublons du CSV complet : {{ r.kpi.dups }}).</p>
+<div class="card" style="margin-bottom:18px"><h2>Aperçu</h2><table><tr>{% for c in e.head[0] %}<th>{{ c }}</th>{% endfor %}</tr>{% for row in e.head %}<tr>{% for v in row.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table>
+<p class="hint">{{ r.kpi.sample }} lignes × {{ e.dtypes|length }} colonnes · valeurs manquantes : {{ e.missing.values()|sum|int }} cellules ({{ e.missing_pct }} %) dans {{ e.missing|length }} colonnes ({{ e.missing.keys()|join(', ') or 'aucune' }}).</p></div>
+<div class="grid g2"><div class="card"><h2>Types des variables</h2><table>{% for c,t in e.dtypes.items() %}<tr><td>{{ c }}</td><td>{{ t }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Répartition des défauts</h2><div class="chart"><canvas id="c_class"></canvas></div><p class="hint">Déséquilibre modéré : le défaut (1) est un peu plus fréquent.</p></div>
+<div class="card"><h2>Distribution des montants de crédit (MAD)</h2><div class="chart"><canvas id="c_hist"></canvas></div><p class="hint">La distribution est asymétrique à droite : quelques gros crédits tirent la moyenne vers le haut.</p></div>
+<div class="card"><h2>Montant moyen par secteur d'activité</h2><div class="chart"><canvas id="c_sector"></canvas></div></div>
+<div class="card"><h2>Taux de défaut par historique de crédit (%)</h2><div class="chart"><canvas id="c_hd"></canvas></div></div>
+<div class="card"><h2>Revenu vs montant (couleur = défaut)</h2><div class="chart"><canvas id="c_sc"></canvas></div><p class="hint">Pas de séparation nette entre bons payeurs et défauts sur ces deux variables seules.</p></div></div>
+<div class="card"><h2>Corrélations</h2><div id="heat"></div><p class="hint">Plus la case est bleue, plus la corrélation est positive ; dorée = négative.</p></div>{% endblock %}

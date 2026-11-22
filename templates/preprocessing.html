@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}{% set p=r.prep %}<h1>Préparation des données</h1><p class="sub">Les étapes sont ajustées sur le jeu d'entraînement seulement, pour éviter le data leakage.</p>
+<div class="grid g2"><div class="card"><ol class="steps">
+<li><b>Doublons</b> — {{ p.dups }} lignes dupliquées (hors <code>id</code>) supprimées du CSV complet.</li>
+<li><b>Valeurs manquantes</b> — médiane pour les numériques, mode (« {{ p.mode }} ») pour <code>historique_credit</code>.</li>
+<li><b>Valeurs aberrantes</b> — {% for k,v in p.outliers.items() %}{{ k }} : {{ v }}{{ '; ' if not loop.last }}{% endfor %}. Aucune correction nécessaire ; les gros montants sont conservés (clients réels).</li>
+<li><b>Feature engineering</b> — <code>capacite_remboursement</code> = revenu × (0,40 − ratio) et <code>risque_score</code> = crédits précédents × ratio.</li>
+<li><b>Encodage</b> — LabelEncoder sur 6 variables catégorielles.</li>
+<li><b>Normalisation</b> — StandardScaler sur 7 variables numériques et les 2 nouvelles features.</li></ol></div>
+<div class="card"><h2>Valeurs manquantes (échantillon)</h2><div class="chart"><canvas id="c_miss"></canvas></div>
+<p class="hint">Revenu moyen avant imputation : {{ p.revenu_before }} MAD, après : {{ p.revenu_after }} MAD. Train : {{ p.rows_after.train }} lignes, test : {{ p.rows_after.test }}.</p></div></div>
+<div class="card"><h2>Après normalisation (train)</h2><table><tr><th>Variable</th><th>Moyenne</th><th>Écart-type</th></tr>{% for s in p.scaled %}<tr><td>{{ s.var }}</td><td>{{ s.mean }}</td><td>{{ s.std }}</td></tr>{% endfor %}</table></div>{% endblock %}
