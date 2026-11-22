@@ -46,5 +46,5 @@ Accueil · Exploration (EDA) · Préparation · Régression · Classification ·
 ## Limites
 Résultats calculés sur un petit échantillon : les métriques sont modestes et varient selon l'échantillon. Chart.js est chargé depuis un CDN (connexion requise).
 
-## Captures d'écran
-_À ajouter dans `static/images/`._
+## Lien de Projet :
+https://creditsmartprojetml.vercel.app/
