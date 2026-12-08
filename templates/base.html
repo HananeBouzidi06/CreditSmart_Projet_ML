@@ -1,6 +1,13 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CreditSmart Analytics</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body>
+<div id="cs-preloader" class="cs-preloader" aria-hidden="true">
+  <div class="cs-loader-box">
+    <div class="cs-mark">Credit<span>Smart</span></div>
+    <div class="cs-bar"><span class="cs-bar-fill"></span></div>
+    <small class="cs-loader-txt">Chargement de l'espace analytique…</small>
+  </div>
+</div>
 <nav class="side"><div class="brand">Credit<span>Smart</span> Analytics</div>
 {% for k,v in pages.items() %}<a href="{{ url_for(k) }}" class="{{ 'on' if k==active }}">{{ {'index':'🏠','eda':'📊','preprocessing':'🧹','regression':'📈','classification':'🎯','simulation':'🧪','apropos':'ℹ️'}[k] }} {{ v }}</a>{% endfor %}<div class="side-credit">Développé par<b>Hanane Bouzidi</b></div></nav>
 <main>{% if notfound %}<h1>Page introuvable</h1><p class="sub"><a href="/">Retour à l'accueil</a></p>{% else %}{% block content %}{% endblock %}{% endif %}</main>
