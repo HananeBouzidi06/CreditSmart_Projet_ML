@@ -38,7 +38,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python app.py
 ```
-Puis ouvrir http://127.0.0.1:5000
+Puis ouvrir http://127.0.0.1:5001
 
 ## Pages
 Accueil · Exploration (EDA) · Préparation · Régression · Classification · Simulation du risque.
