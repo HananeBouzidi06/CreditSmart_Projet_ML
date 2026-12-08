@@ -52,4 +52,5 @@ def nf(e): return render_template("base.html", r=STATE["res"], active="", pages=
 
 
 if __name__ == "__main__":
-    app.run(debug=False, port=5000)
+    app.run(debug=False, port=5001
+           )
