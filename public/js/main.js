@@ -38,3 +38,78 @@ async function send(form, full) {
   } catch (err) { out.innerHTML = `<p class="bad">${err.message || "Erreur de calcul."}</p>`; }
 }
 [["simform", true], ["regform", false]].forEach(([id, full]) => { const f = document.getElementById(id); if (f) f.addEventListener("submit", ev => { ev.preventDefault(); send(f, full); }); });
+
+// === Opening Preloader (First load / Reload only) + Animations ===
+(() => {
+  const pre = document.getElementById("cs-preloader");
+  document.body.classList.add("cs-enter");
+
+  const navEntry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  const isReload = navEntry
+    ? navEntry.type === "reload"
+    : (performance.navigation && performance.navigation.type === 1);
+
+  const isInternalNav = sessionStorage.getItem("cs_internal_nav") === "1";
+  if (isInternalNav) {
+    sessionStorage.removeItem("cs_internal_nav");
+  }
+
+  const showPreloader = isReload || !isInternalNav;
+
+  const hideNow = () => {
+    if (!pre) return;
+    pre.style.transition = "none";
+    pre.classList.add("done");
+    requestAnimationFrame(() => {
+      pre.style.transition = "";
+    });
+  };
+
+  const hideSmooth = () => {
+    if (pre && !pre.classList.contains("done")) {
+      pre.classList.add("done");
+    }
+  };
+
+  if (!showPreloader) {
+    hideNow();
+  } else {
+    window.addEventListener("load", () => setTimeout(hideSmooth, 750));
+    setTimeout(hideSmooth, 2000);
+  }
+
+  const items = document.querySelectorAll("main .card, main .note, main .hero");
+  items.forEach((el, idx) => {
+    el.classList.add("cs-anim");
+    el.style.transitionDelay = `${Math.min(idx * 55, 280)}ms`;
+  });
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("show");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add("show"));
+  }
+
+  document.querySelectorAll("nav.side a[href]").forEach((a) => {
+    a.addEventListener("click", (ev) => {
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("#") || a.target === "_blank" || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      sessionStorage.setItem("cs_internal_nav", "1");
+      document.body.classList.add("cs-leave");
+      setTimeout(() => { window.location.href = href; }, 140);
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("cs-leave");
+  });
+})();
