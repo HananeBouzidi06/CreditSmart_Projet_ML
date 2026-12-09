@@ -1,6 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CreditSmart Analytics</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body>
+<canvas id="cs-bank-bg" class="cs-bank-bg" aria-hidden="true"></canvas>
 <div id="cs-preloader" class="cs-preloader" aria-hidden="true">
   <div class="cs-loader-box">
     <div class="cs-mark">Credit<span>Smart</span></div>
@@ -8,7 +9,32 @@
     <small class="cs-loader-txt">Chargement de l'espace analytique…</small>
   </div>
 </div>
-<nav class="side"><div class="brand">Credit<span>Smart</span> Analytics</div>
-{% for k,v in pages.items() %}<a href="{{ url_for(k) }}" class="{{ 'on' if k==active }}">{{ {'index':'🏠','eda':'📊','preprocessing':'🧹','regression':'📈','classification':'🎯','simulation':'🧪','apropos':'ℹ️'}[k] }} {{ v }}</a>{% endfor %}<div class="side-credit">Développé par<b>Hanane Bouzidi</b></div></nav>
-<main>{% if notfound %}<h1>Page introuvable</h1><p class="sub"><a href="/">Retour à l'accueil</a></p>{% else %}{% block content %}{% endblock %}{% endif %}</main>
+<div class="cs-nav-backdrop" id="cs-nav-backdrop" aria-hidden="true"></div>
+<button type="button" class="cs-burger" id="cs-burger" aria-label="Ouvrir ou fermer le menu" aria-expanded="false">☰</button>
+<nav class="side" id="cs-sidebar" aria-label="Navigation principale">
+  <div class="brand-wrap">
+    <div class="brand">Credit<span>Smart</span> Analytics</div>
+    <div class="brand-caption">Crédit Bancaire &amp; Scoring</div>
+  </div>
+  <button type="button" class="cs-bank-pill" id="cs-bank-pill" title="Cliquer pour dynamiser le flux crédit">
+    <span class="cs-bank-dot"></span>
+    <span id="cs-bank-status">Crédit &amp; Risque • Actif</span>
+  </button>
+  {% for k,v in pages.items() %}<a href="{{ url_for(k) }}" class="{{ 'on' if k==active }}"><span class="cs-nav-ic">{{ {'index':'🏠','eda':'📊','preprocessing':'🧹','regression':'📈','classification':'🎯','simulation':'🧪','apropos':'ℹ️'}[k] }}</span><span class="cs-nav-txt">{{ v }}</span><span class="cs-nav-arrow">›</span></a>{% endfor %}
+  <div class="side-credit">Développé par<b>Hanane Bouzidi</b></div>
+</nav>
+<main id="cs-main">
+  <header class="cs-top-bar" id="cs-top-bar">
+    <div class="cs-top-left">
+      <span class="cs-top-tag">BANQUE &amp; CRÉDIT</span>
+      <div class="cs-top-heading">
+        <span class="cs-top-brand">CreditSmart Analytics</span>
+        <span class="cs-top-sep">/</span>
+        <span class="cs-top-page">{{ pages.get(active, 'Accueil') if not notfound else 'Page introuvable' }}</span>
+      </div>
+    </div>
+    <button type="button" class="cs-top-btn" id="cs-flux-btn">🏦 Flux Crédit Interactif</button>
+  </header>
+  {% if notfound %}<h1>Page introuvable</h1><p class="sub"><a href="/">Retour à l'accueil</a></p>{% else %}{% block content %}{% endblock %}{% endif %}
+</main>
 <script>const R={{ r|tojson }};const PAGE="{{ active }}";</script><script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>
